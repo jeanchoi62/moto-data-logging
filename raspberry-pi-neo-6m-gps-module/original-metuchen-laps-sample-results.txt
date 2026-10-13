@@ -1,0 +1,36 @@
+Claude Python Results: 
+Start point: 40.546833, -74.368623
+
+ Lap   Lap time     Start       End
+   1     2:07.2  16:18:25  16:20:33
+   2     1:56.3  16:20:33  16:22:29
+   3     1:46.7  16:22:29  16:24:16
+   4     1:44.4  16:24:16  16:26:00  <- fastest
+
+Laps completed: 4
+Total lap time: 7:34.6   Average: 1:53.6   Lap length: about 783 m
+
+Not counted:
+  16:16:06 - 16:18:25  getting to the start point
+  16:26:00 - 16:28:17  after the last lap (leaving the lap path)
+
+Ignored: 7 no-fix points (0.0 coordinates).
+
+
+Personal Java Code Results: 
+LAP 1: 129
+LAP 2: 116
+LAP 3: 104
+LAP TIME: 129
+LAP TIME: 116
+LAP TIME: 104
+16:18:41
+16:20:50
+, 
+16:20:50
+16:22:46
+, 
+16:22:46
+16:24:30
+, 
+

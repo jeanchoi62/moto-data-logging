@@ -290,16 +290,32 @@ public class DataToLapTimes {
     }
 
     public static void main(String[] args) {
-        String fp = "C:\\Users\\Jean\\Desktop\\output.txt";
-        String fpmac = "/Users/jeanmac/Desktop/output.txt";
-        //getLapTimesInSeconds(fpmac);
-        ArrayList<LocalTime[]> r = getLapStartAndEndInLocalTime(fp);
-        for (LocalTime[] l:r) {
-            for (int i = 0; i < l.length; i++) {
-                System.out.print(l[i] + ",,,,,,, ");
-            }
-            System.out.println();
+//        String fp = "C:\\Users\\Jean\\Desktop\\output.txt";
+//        String fpmac = "/Users/jeanmac/Desktop/output.txt";
+//        //getLapTimesInSeconds(fpmac);
+//        ArrayList<LocalTime[]> r = getLapStartAndEndInLocalTime(fp);
+//        for (LocalTime[] l:r) {
+//            for (int i = 0; i < l.length; i++) {
+//                System.out.print(l[i] + ",,,,,,, ");
+//            }
+//            System.out.println();
+//        }
+
+        String fp2 = "C:\\Users\\Jean\\Desktop\\output.txt";
+        ArrayList<Integer> ltimes = getLapTimesInSeconds(fp2);
+        for (int d: ltimes) {
+            System.out.println("LAP TIME: " + d);
         }
+
+        ArrayList<LocalTime[]> ltimelist = getLapStartAndEndInLocalTime(fp2);
+        for (LocalTime[] f: ltimelist) {
+            for (int i = 0; i < f.length; i++) {
+                System.out.println(f[i]);
+
+            }
+            System.out.println(", ");
+        }
+
 
     }
 
