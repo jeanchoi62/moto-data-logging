@@ -954,10 +954,7 @@ const TrackDataComponent = () => {
 
             </table>
             {/* END SESSION TABLE*/}
-            <SpeedMapAnimation
-                                            points={coords}
-                                            timeUnit="ms"
-                                          />
+            <SpeedMapAnimation points={coords} timeUnit="ms"/>
 
       </td>
 
@@ -967,6 +964,10 @@ const TrackDataComponent = () => {
 
 
                                         </div>
+                                        <div class="d-flex justify-content-end">
+                                            <p>in heredsd???</p>
+                                        </div>
+                                        
                                     </td>
                                 </tr>
                                 
