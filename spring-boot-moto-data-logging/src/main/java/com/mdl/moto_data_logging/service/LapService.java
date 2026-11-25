@@ -7,5 +7,4 @@ public interface LapService {
     LapDTO getLapById(Long lapId);
     List<LapDTO> getAllLaps();
 
-
 }

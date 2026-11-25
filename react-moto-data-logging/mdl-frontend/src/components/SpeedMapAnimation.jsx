@@ -298,7 +298,7 @@ function Player({ track }) {
   );
 }
 
-export default function SpeedMapAnimation({ points = SAMPLE_POINTS, timeUnit = "ms" }) {
+export default function SpeedMapAnimation({ points = [], timeUnit = "ms" }) {
   const track = useMemo(() => prepareTrack(points, timeUnit), [points, timeUnit]);
 
   if (!track) {
@@ -306,35 +306,6 @@ export default function SpeedMapAnimation({ points = SAMPLE_POINTS, timeUnit = "
   }
   return <Player track={track} />;
 }
-
-// ---- Sample data: one made-up lap around an oval, slower in the tight ends ----
-function makeSampleLap() {
-  const center = { lat: 39.375, lng: -75.078 };
-  const a = 300; // meters, half-length
-  const b = 150; // meters, half-width
-  const perimeter = 1490; // meters, approximate
-  const dt = 0.5; // seconds between points
-  const start = Date.parse("2026-06-14T14:00:00Z");
-  const toPoint = (ang, k) => ({
-    lat: center.lat + (b * Math.sin(ang) + 40 * Math.sin(2 * ang)) / 111320,
-    lng: center.lng + (a * Math.cos(ang)) / (111320 * Math.cos(toRad(center.lat))),
-    time: new Date(start + k * dt * 1000).toISOString(),
-  });
-
-  const out = [];
-  let u = 0;
-  let k = 0;
-  while (u < 1) {
-    const ang = 2 * Math.PI * u;
-    out.push(toPoint(ang, k));
-    const v = 35 - 20 * Math.cos(2 * ang); // m/s: about 15 in the ends, 55 on the sides
-    u += (v * dt) / perimeter;
-    k++;
-  }
-  out.push(toPoint(0, k)); // close the loop
-  return out;
-}
-const SAMPLE_POINTS = makeSampleLap();
 
 const styles = {
   hud: {
