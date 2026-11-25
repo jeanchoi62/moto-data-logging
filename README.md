@@ -1,166 +1,150 @@
-Full-Stack Web Application
+Full Stack Web Application
 
 
 
-A full-stack web application built using Spring Boot, React, and PostgreSQL. The project follows a modern client-server architecture, with a React frontend communicating with a Spring Boot REST API and PostgreSQL as the relational database.
+<p align="center">
 
+A full-stack web application built using <strong>Spring Boot</strong>, <strong>React</strong>, and <strong>PostgreSQL</strong>.
 
+<br />
 
-🚀 Technology Stack
+The project follows a modern client-server architecture, with a React frontend communicating with a Spring Boot REST API and PostgreSQL as the relational database.
 
-Backend
+</p>
 
-Java – Backend programming language
 
-Spring Boot – REST API and application development
 
-Spring Data JPA – Database operations and ORM
+<h2>🚀 Technology Stack</h2>
 
-Hibernate – Object-relational mapping
 
-Maven – Dependency management and build automation
 
-Frontend
+<h3>Backend</h3>
 
-React.js – User interface development
 
-JavaScript – Frontend programming language
 
-HTML5 \& CSS3 – Structure and styling
+<ul>
 
-Axios / Fetch API – HTTP communication with the backend
+<li><strong>Java</strong> – Backend programming language</li>
 
-Database
+<li><strong>Spring Boot</strong> – REST API and application development</li>
 
-PostgreSQL – Relational database management system
+<li><strong>Spring Data JPA</strong> – Database operations and ORM</li>
 
-Development Tools
+<li><strong>Hibernate</strong> – Object-relational mapping</li>
 
-Git \& GitHub
+<li><strong>Maven</strong> – Dependency management and build automation</li>
 
-IntelliJ IDEA / Eclipse
+</ul>
 
-Visual Studio Code
 
-Postman
 
-pgAdmin
+<h3>Frontend</h3>
 
-📁 Project Structure
 
-text
 
-project-root/
+<ul>
 
-│
+<li><strong>React.js</strong> – User interface development</li>
 
-├── backend/
+<li><strong>JavaScript</strong> – Frontend programming language</li>
 
-│   ├── src/
+<li><strong>HTML5 \&amp; CSS3</strong> – Structure and styling</li>
 
-│   │   └── main/
+<li><strong>Axios / Fetch API</strong> – HTTP communication with the backend</li>
 
-│   │       ├── java/
+</ul>
 
-│   │       │   └── com/example/
 
-│   │       │       ├── controller/
 
-│   │       │       ├── service/
+<h3>Database</h3>
 
-│   │       │       ├── repository/
 
-│   │       │       ├── model/
 
-│   │       │       └── config/
+<ul>
 
-│   │       │
+<li><strong>PostgreSQL</strong> – Relational database management system</li>
 
-│   │       └── resources/
+</ul>
 
-│   │           └── application.properties
 
-│   │
 
-│   └── pom.xml
+<h3>Development Tools</h3>
 
-│
 
-├── frontend/
 
-│   ├── public/
+<ul>
 
-│   ├── src/
+<li>Git \&amp; GitHub</li>
 
-│   │   ├── components/
+<li>IntelliJ IDEA / Eclipse</li>
 
-│   │   ├── pages/
+<li>Visual Studio Code</li>
 
-│   │   ├── services/
+<li>Postman</li>
 
-│   │   ├── assets/
+<li>pgAdmin</li>
 
-│   │   ├── App.js
+</ul>
 
-│   │   └── index.js
 
-│   │
 
-│   └── package.json
+<h2>⚙️ Prerequisites</h2>
 
-│
 
-└── README.md
 
+<p>Make sure the following software is installed before getting started:</p>
 
 
-Note: Adjust the folder structure to match your actual project.
 
-⚙️ Prerequisites
+<ul>
 
+<li>Java JDK 17 or later (depending on your Spring Boot version)</li>
 
+<li>Node.js and npm</li>
 
-Make sure the following software is installed:
+<li>PostgreSQL</li>
 
+<li>Maven (or use the Maven Wrapper)</li>
 
+<li>Git</li>
 
-Java JDK 17 or later (depending on your Spring Boot version)
+</ul>
 
-Node.js and npm
 
-PostgreSQL
 
-Maven (or use the Maven Wrapper)
+<h2>🛠️ Installation and Setup</h2>
 
-Git
 
-🛠️ Installation and Setup
 
-1\. Clone the Repository
-
-bash
-
-git clone https://github.com/your-username/your-repository.git
-
-
-
-
-
-Navigate to the project directory:
+<h3>1. Clone the Repository</h3>
 
 
 
 bash
 
-cd your-repository
+git clone https://github.com/jeanchoi62/moto-data-logging.git
 
 
 
-2\. Configure PostgreSQL
+
+
+<p>Navigate to the project directory:</p>
 
 
 
-Create a PostgreSQL database:
+bash
+
+cd moto-data-logging
+
+
+
+
+
+<h3>2. Configure PostgreSQL</h3>
+
+
+
+<p>Create a PostgreSQL database:</p>
 
 
 
@@ -172,11 +156,11 @@ CREATE DATABASE your\_database\_name;
 
 
 
-Update your backend configuration in:
+<p>Update your backend configuration in:</p>
 
 
 
-backend/src/main/resources/application.properties
+<code>backend/src/main/resources/application.properties</code>
 
 
 
@@ -206,13 +190,21 @@ server.port=8080
 
 
 
-Security note: Do not commit database credentials or other secrets to GitHub. Use environment variables or an external configuration file for sensitive values.
-
-3\. Run the Spring Boot Backend
 
 
+<blockquote>
 
-Navigate to the backend directory:
+<strong>🔐 Security Note:</strong> Do not commit database credentials or other secrets to GitHub. Use environment variables or an external configuration file for sensitive values.
+
+</blockquote>
+
+
+
+<h3>3. Run the Spring Boot Backend</h3>
+
+
+
+<p>Navigate to the backend directory:</p>
 
 
 
@@ -224,7 +216,7 @@ cd backend
 
 
 
-Run the application using Maven:
+<p>Run the application using Maven:</p>
 
 
 
@@ -236,7 +228,7 @@ mvn spring-boot:run
 
 
 
-Alternatively, build and run the JAR:
+<p>Alternatively, build and run the JAR:</p>
 
 
 
@@ -250,7 +242,7 @@ java -jar target/\*.jar
 
 
 
-The backend API will be available at:
+<p>The backend API will be available at:</p>
 
 
 
@@ -260,11 +252,13 @@ http://localhost:8080
 
 
 
-4\. Run the React Frontend
+
+
+<h3>4. Run the React Frontend</h3>
 
 
 
-Open another terminal and navigate to the frontend directory:
+<p>Open another terminal and navigate to the frontend directory:</p>
 
 
 
@@ -276,7 +270,7 @@ cd frontend
 
 
 
-Install dependencies:
+<p>Install dependencies:</p>
 
 
 
@@ -288,7 +282,7 @@ npm install
 
 
 
-Start the React development server:
+<p>Start the React development server:</p>
 
 
 
@@ -300,7 +294,7 @@ npm start
 
 
 
-For projects created with Vite, use:
+<p>For projects created with Vite, use:</p>
 
 
 
@@ -312,7 +306,7 @@ npm run dev
 
 
 
-The frontend will typically be available at:
+<p>The frontend will typically be available at:</p>
 
 
 
@@ -324,7 +318,7 @@ http://localhost:3000
 
 
 
-For Vite, the default address is usually:
+<p>For Vite, the default address is usually:</p>
 
 
 
@@ -334,11 +328,13 @@ http://localhost:5173
 
 
 
-🔗 Application Architecture
+
+
+<h2>🔗 Application Architecture</h2>
 
 
 
-The application follows a three-tier architecture:
+<p>The application follows a three-tier architecture:</p>
 
 
 
@@ -398,35 +394,107 @@ text
 
 
 
-📡 API Endpoints
+
+
+<h2>📡 API Endpoints</h2>
 
 
 
-Document your application's REST API endpoints here.
+<p>Document your application's REST API endpoints here.</p>
 
 
 
-Method	Endpoint	Description
+<table>
 
-GET	/api/resource	Retrieve all resources
+<thead>
 
-GET	/api/resource/{id}	Retrieve a resource by ID
+<tr>
 
-POST	/api/resource	Create a new resource
+<th>Method</th>
 
-PUT	/api/resource/{id}	Update an existing resource
+<th>Endpoint</th>
 
-DELETE	/api/resource/{id}	Delete a resource
+<th>Description</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td><code>GET</code></td>
+
+<td><code>/api/resource</code></td>
+
+<td>Retrieve all resources</td>
+
+</tr>
+
+<tr>
+
+<td><code>GET</code></td>
+
+<td><code>/api/resource/{id}</code></td>
+
+<td>Retrieve a resource by ID</td>
+
+</tr>
+
+<tr>
+
+<td><code>POST</code></td>
+
+<td><code>/api/resource</code></td>
+
+<td>Create a new resource</td>
+
+</tr>
+
+<tr>
+
+<td><code>PUT</code></td>
+
+<td><code>/api/resource/{id}</code></td>
+
+<td>Update an existing resource</td>
+
+</tr>
+
+<tr>
+
+<td><code>DELETE</code></td>
+
+<td><code>/api/resource/{id}</code></td>
+
+<td>Delete a resource</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+
+
+<blockquote>
 
 Replace these example endpoints with your actual API routes.
 
-🧪 Testing
-
-Backend Testing
+</blockquote>
 
 
 
-Run Spring Boot tests:
+<h2>🧪 Testing</h2>
+
+
+
+<h3>Backend Testing</h3>
+
+
+
+<p>Run Spring Boot tests:</p>
 
 
 
@@ -438,125 +506,7 @@ mvn test
 
 
 
-Frontend Testing
 
 
-
-Run React tests:
-
-
-
-bash
-
-cd frontend
-
-npm test
-
-
-
-🔐 Environment Configuration
-
-
-
-For production deployments, configure sensitive values through environment variables.
-
-
-
-Example:
-
-
-
-properties
-
-spring.datasource.url=${DB\_URL}
-
-spring.datasource.username=${DB\_USERNAME}
-
-spring.datasource.password=${DB\_PASSWORD}
-
-
-
-
-
-Configure the corresponding environment variables before starting the backend.
-
-
-
-📦 Building for Production
-
-Backend
-
-bash
-
-cd backend
-
-mvn clean package
-
-
-
-Frontend
-
-bash
-
-cd frontend
-
-npm run build
-
-
-
-
-
-The production frontend files will be generated in:
-
-
-
-build/ directory (Create React App)
-
-dist/ directory (Vite)
-
-🤝 Contributing
-
-
-
-Contributions are welcome!
-
-
-
-Fork the repository.
-
-Create a feature branch:
-
-bash
-
-git checkout -b feature/new-feature
-
-
-
-Commit your changes:
-
-bash
-
-git commit -m "Add new feature"
-
-
-
-Push your branch:
-
-bash
-
-git push origin feature/new-feature
-
-
-
-Open a Pull Request.
-
-📄 License
-
-
-
-This project is licensed under the MIT License. See the LICENSE file for details.
-
-
-
-Developed with ❤️ using Spring Boot, React, and PostgreSQL.
+<h3>Frontend
 
