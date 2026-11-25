@@ -1,12 +1,8 @@
-Full Stack Web Application
-
-
+<h1>Moto Data Logging</h1>
 
 <p align="center">
 
 A full-stack web application built using <strong>Spring Boot</strong>, <strong>React</strong>, and <strong>PostgreSQL</strong>.
-
-<br />
 
 The project follows a modern client-server architecture, with a React frontend communicating with a Spring Boot REST API and PostgreSQL as the relational database.
 
