@@ -16,7 +16,7 @@ The project follows a modern client-server architecture, with a React frontend c
   <img
     src="demo-pics-and-schematics\web-app-screen-recording.gif"
     alt="Moto Data Logging Demo"
-    width="850"
+    width="650"
   />
 </p>
 
