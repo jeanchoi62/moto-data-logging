@@ -1,3 +1,7 @@
+
+
+
+
 <h1>Moto Data Logging</h1>
 
 <p align="center">
@@ -7,11 +11,14 @@ A full-stack web application built using <strong>Spring Boot</strong>, <strong>R
 The project follows a modern client-server architecture, with a React frontend communicating with a Spring Boot REST API and PostgreSQL as the relational database.
 
 </p>
-
-<video width="640" height="360" controls>
-    <source src="demo-pics-and-schematics\web-app-screen-recording.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-</video>
+<h3>Demo</h3>
+<p align="center">
+  <img
+    src="demo-pics-and-schematics\web-app-screen-recording.gif"
+    alt="Moto Data Logging Demo"
+    width="650"
+  />
+</p>
 
 <h2>🚀 Technology Stack</h2>
 
