@@ -1,3 +1,7 @@
+
+
+
+
 <h1>Moto Data Logging</h1>
 
 <p align="center">
@@ -15,7 +19,7 @@ The project follows a modern client-server architecture, with a React frontend c
         controls
         style="width: 100%; height: auto;"
     >
-        <source src="demo-pics-and-schematics\web-app-screen-recording.mp4" type="video/mp4">
+        <source src="https://github.com/user-attachments/assets/9d4ccb32-206d-41a4-9c89-e3550d59f2ee" type="video/mp4">
     </video>
 </div>
 
