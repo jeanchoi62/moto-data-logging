@@ -198,6 +198,7 @@ const loadGps = async (trackDayId) => {
 
     return (
         <section className='container'>
+            <h1 className='text-center gap-2 mt-5'> Track Day History</h1>
             <Form.Group className='d-flex align-items-center gap-2 mb-3'>
                 <Form.Label htmlFor='view-by' className='mb-0'>View by</Form.Label>
                 <Form.Select

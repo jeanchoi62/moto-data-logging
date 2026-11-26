@@ -8,7 +8,10 @@ The project follows a modern client-server architecture, with a React frontend c
 
 </p>
 
-
+<video width="640" height="360" controls>
+    <source src="demo-pics-and-schematics\web-app-screen-recording.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
 
 <h2>🚀 Technology Stack</h2>
 
