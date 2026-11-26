@@ -17,8 +17,7 @@ The project follows a modern client-server architecture, with a React frontend c
 <div style="max-width: 900px; margin: auto;">
     <video
         controls
-        style="width: 100%; height: auto;"
-    >
+        style="width: 100%; height: auto;">
         <source src="https://github.com/user-attachments/assets/9d4ccb32-206d-41a4-9c89-e3550d59f2ee" type="video/mp4">
     </video>
 </div>
