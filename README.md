@@ -12,9 +12,13 @@ The project follows a modern client-server architecture, with a React frontend c
 
 </p>
 <h3>Demo</h3>
-https://github.com/user-attachments/assets/9d4ccb32-206d-41a4-9c89-e3550d59f2ee
-
-
+<p align="center">
+  <img
+    src="demo-pics-and-schematics\web-app-screen-recording.gif"
+    alt="Moto Data Logging Demo"
+    width="850"
+  />
+</p>
 
 <h2>🚀 Technology Stack</h2>
 
