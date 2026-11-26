@@ -13,6 +13,27 @@ The project follows a modern client-server architecture, with a React frontend c
 <h2>🚀 Technology Stack</h2>
 
 
+<h3>Hardware</h3>
+
+
+
+<ul>
+
+<li><strong>Raspberry Pi</strong> – Microcontroller</li>
+
+<li><strong>NEO-6M GPS module</strong> – Records Latitude & Longitude coordinates, time, elevation, etc... </li>
+
+<li><strong>16x2 I2C LCD display</strong> – Display track info</li>
+
+<li><strong>Push Button</strong> – Optional physical feedback, start/stop</li>
+
+<li><strong>Breadboard</strong> – Testing purposes</li>
+
+
+
+</ul>
+
+
 
 <h3>Backend</h3>
 
@@ -106,6 +127,15 @@ The project follows a modern client-server architecture, with a React frontend c
 
 </ul>
 
+<h2>🛠️ Raspberry Pi Configuration </h2>
+<h3>1. Install OS on raspberry pi and setup GPS Module</h3>
+<h3>2. Breadboard wiring</h3>
+<p align="center">
+  <img src="demo-pics-and-schematics\mdl-breadboard.png" alt="breadboard-wiring" width="800">
+</p>
+<p align="center">
+  <img src="demo-pics-and-schematics\mdl-breadboard-setup-example.JPEG" alt="raspberry pi and modules example setup" width="800">
+</p>
 
 
 <h2>🛠️ Installation and Setup</h2>
