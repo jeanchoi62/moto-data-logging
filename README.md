@@ -131,10 +131,10 @@ The project follows a modern client-server architecture, with a React frontend c
 <h3>1. Install OS on raspberry pi and setup GPS Module</h3>
 <h3>2. Breadboard wiring</h3>
 <p align="center">
-  <img src="demo-pics-and-schematics\mdl-breadboard.png" alt="breadboard-wiring" width="800">
+  <img src="demo-pics-and-schematics\mdl-breadboard.png" alt="breadboard-wiring" width="400">
 </p>
 <p align="center">
-  <img src="demo-pics-and-schematics\mdl-breadboard-setup-example.JPEG" alt="raspberry pi and modules example setup" width="800">
+  <img src="demo-pics-and-schematics\mdl-breadboard-setup-example.jpeg" alt="raspberry pi and modules example setup" width="400">
 </p>
 
 
