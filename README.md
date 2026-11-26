@@ -11,16 +11,10 @@ A full-stack web application built using <strong>Spring Boot</strong>, <strong>R
 The project follows a modern client-server architecture, with a React frontend communicating with a Spring Boot REST API and PostgreSQL as the relational database.
 
 </p>
+<h3>Demo</h3>
+https://github.com/user-attachments/assets/9d4ccb32-206d-41a4-9c89-e3550d59f2ee
 
 
-
-<div style="max-width: 900px; margin: auto;">
-    <video
-        controls
-        style="width: 100%; height: auto;">
-        <source src="https://github.com/user-attachments/assets/9d4ccb32-206d-41a4-9c89-e3550d59f2ee" type="video/mp4">
-    </video>
-</div>
 
 <h2>🚀 Technology Stack</h2>
 
