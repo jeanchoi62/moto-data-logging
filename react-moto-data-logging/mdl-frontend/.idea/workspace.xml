@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="3a6f4b41-e1b1-433b-a5c2-d73308da4b03" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../../.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../misc-mdl-working-notes.docx" beforeDir="false" afterPath="$PROJECT_DIR$/../../misc-mdl-working-notes.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../raspberry-pi-neo-6m-gps-module/schematics/079a0db5-bd1d-4753-b79d-78be0544cfdb.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../raspberry-pi-neo-6m-gps-module/schematics/71XoYrsEl1L._AC_SX466_ (1).jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../raspberry-pi-neo-6m-gps-module/schematics/71zOdrNa2lL._AC_SX466_.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../raspberry-pi-neo-6m-gps-module/schematics/NEO-6M-schema.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../raspberry-pi-neo-6m-gps-module/schematics/fffccbe3-8345-436e-ac06-36b049dd3ed3.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../raspberry-pi-neo-6m-gps-module/schematics/rasp-pi-gps-schematics.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../raspberry-pi-neo-6m-gps-module/schematics/raspberry-pi-schema.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../raspberry-pi-neo-6m-gps-module/schematics/raspberry-pi-zero-w-schema.png" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 3,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3JheDltD5q12mKRFlKVr8GYChBk" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "development",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/Jean/code_pc/remote-repos/moto-data-logging/react-moto-data-logging/mdl-frontend",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-34e2839f716b-intellij.indexing.shared.core-IU-262.9437.185" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.9437.185" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="3a6f4b41-e1b1-433b-a5c2-d73308da4b03" name="Changes" comment="" />
+      <created>1790117609376</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1790117609376</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
