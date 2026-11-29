@@ -34,13 +34,32 @@ const timeToSeconds = (t) => {
     return h * 3600 + m * 60 + (s || 0);
 };
 
-// DB rows -> the shape SpeedMapAnimation expects: [{ lat, lng, time }]
-const toMapPoints = (rows) =>
-    rows.map(p => ({
-        lat: p.latitude,
-        lng: p.longitude,
-        time: timeToSeconds(p.recordedAt),
-    }));
+// DB rows (already ordered by lap, then point_sequence) -> the shape
+// SpeedMapAnimation expects: [{ lat, lng, time }].
+//
+// The ORDER of the rows is the source of truth. recorded_at is only used to
+// work out how much time passes between neighbouring points. If a step is zero
+// or negative (times restart on a new lap, overlap between laps, or are out of
+// order), it is treated as a 1 second step (the logger is 1 Hz) instead. That
+// keeps `time` strictly increasing in row order, so SpeedMapAnimation's own
+// sort-by-time can no longer interleave points from different laps.
+// Real forward jumps (e.g. the wait between sessions) are kept, and
+// SpeedMapAnimation collapses them via its gapSeconds handling.
+const NOMINAL_STEP_SECONDS = 1;
+
+const toMapPoints = (rows) => {
+    let t = 0;
+    let prevRaw = null;
+    return rows.map(p => {
+        const raw = timeToSeconds(p.recordedAt);
+        if (prevRaw !== null) {
+            const dt = raw - prevRaw;
+            t += dt > 0 ? dt : NOMINAL_STEP_SECONDS;
+        }
+        prevRaw = raw;
+        return { lat: p.latitude, lng: p.longitude, time: t };
+    });
+};
 
 const TrackDataComponent = () => {
 
@@ -58,6 +77,7 @@ const TrackDataComponent = () => {
     // { [trackDayId]: { status: 'loading' | 'done' | 'error', points: [...] } }
     const [gpsByTrackDay, setGpsByTrackDay] = useState({})
 
+
 const loadGps = async (trackDayId) => {
     if (gpsByTrackDay[trackDayId]) return;
 
@@ -67,45 +87,109 @@ const loadGps = async (trackDayId) => {
     }));
 
     try {
-        // STEP 1: Find sessions belonging to this track day
+        // 1. Find sessions belonging to this track day
         const trackDaySessions = sessions.filter(
             session => String(session.trackDayIdFk) === String(trackDayId)
         );
 
-        // STEP 2: Find all laps belonging to those sessions
+        console.log("Track day ID:", trackDayId);
+        console.log("Sessions:", trackDaySessions);
+
+        // 2. Find laps belonging to those sessions
         const trackDayLaps = trackDaySessions.flatMap(session =>
             laps.filter(
                 lap => String(lap.sessionIdFk) === String(session.sessionId)
             )
         );
 
-        // STEP 3: Retrieve GPS points for every lap
-        const gpsResponses = await Promise.all(
-            trackDayLaps.map(lap =>
-                listGpsPointsByLapId(lap.lapId)
-            )
+        // 3. Sort laps using their actual database start times
+        const sortedLaps = [...trackDayLaps].sort(
+            (a, b) =>
+                timeToSeconds(a.lapStartTime) -
+                timeToSeconds(b.lapStartTime)
         );
 
-        // STEP 4: Combine GPS points from all laps
-        const allGpsPoints = gpsResponses.flatMap(response => response.data);
+        console.log("Laps:", sortedLaps);
 
-        // STEP 5: Sort points by lap and point sequence
-        const sortedGpsPoints = allGpsPoints.sort((a, b) => {
-            const lapA = trackDayLaps.findIndex(
-                lap => String(lap.lapId) === String(a.lapIdFk)
+
+// STEP 3: Retrieve GPS points for every lap and identify failures
+
+console.log("Track day ID:", trackDayId);
+console.log("Sessions found:", trackDaySessions);
+console.log("Laps found:", trackDayLaps.map(lap => lap.lapId));
+
+const gpsResults = await Promise.allSettled(
+    trackDayLaps.map(async lap => {
+        try {
+            const response = await listGpsPointsByLapId(lap.lapId);
+
+            console.log(
+                `Lap ${lap.lapId}:`,
+                response.status,
+                response.data?.length,
+                "GPS points"
             );
 
-            const lapB = trackDayLaps.findIndex(
-                lap => String(lap.lapId) === String(b.lapIdFk)
+            return {
+                lapId: lap.lapId,
+                points: response.data
+            };
+
+        } catch (error) {
+            console.error(
+                `FAILED GPS REQUEST FOR LAP ${lap.lapId}`,
+                {
+                    message: error.message,
+                    status: error.response?.status,
+                    response: error.response?.data,
+                    url: error.config?.url
+                }
             );
 
-            if (lapA !== lapB) return lapA - lapB;
+            throw error;
+        }
+    })
+);
 
-            return Number(a.pointSequence) - Number(b.pointSequence);
-        });
+// Find failed requests
+const failures = gpsResults.filter(
+    result => result.status === 'rejected'
+);
 
-        // STEP 6: Convert database records into map points
+if (failures.length > 0) {
+    throw new Error(
+        `${failures.length} GPS requests failed. Check browser console.`
+    );
+}
+
+// Extract successful responses
+const gpsResponses = gpsResults.map(
+    result => result.value
+);
+
+// Continue with your existing GPS processing
+const sortedGpsPoints = gpsResponses.flatMap(response =>
+    [...response.points].sort(
+        (a, b) =>
+            Number(a.pointSequence) - Number(b.pointSequence)
+    )
+);
+
+console.log("TOTAL GPS POINTS:", sortedGpsPoints.length);
+
+
+        console.log("Total GPS points:", sortedGpsPoints.length);
+        console.log("First GPS point:", sortedGpsPoints[0]);
+        console.log("Last GPS point:", sortedGpsPoints.at(-1));
+
+        // 6. Convert GPS records into animation points
         const mapPoints = toMapPoints(sortedGpsPoints);
+
+        console.log("Map points:", mapPoints.length);
+
+        if (mapPoints.length < 2) {
+            throw new Error("Insufficient GPS points for map animation");
+        }
 
         setGpsByTrackDay(prev => ({
             ...prev,
@@ -116,7 +200,7 @@ const loadGps = async (trackDayId) => {
         }));
 
     } catch (error) {
-        console.error('Error loading GPS points:', error);
+        console.error("Error loading GPS points:", error);
 
         setGpsByTrackDay(prev => ({
             ...prev,
@@ -127,6 +211,7 @@ const loadGps = async (trackDayId) => {
         }));
     }
 };
+
 
     const [expandedRowId, setExpandedRowId] = useState(null);
 
