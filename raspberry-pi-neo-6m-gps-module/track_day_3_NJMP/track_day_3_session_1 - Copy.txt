@@ -1,0 +1,148 @@
+moto_data_logging=# BEGIN;
+BEGIN
+...
+moto_data_logging=*#
+moto_data_logging=*# -- =====================================================
+moto_data_logging=*# -- 2. CREATE SESSION 10 (OR NEXT AVAILABLE SESSION ID)
+moto_data_logging=*# -- =====================================================
+moto_data_logging=*#
+moto_data_logging=*# INSERT INTO sessions (
+moto_data_logging(*#     track_day_id_fk
+moto_data_logging(*# )
+moto_data_logging-*# VALUES (
+moto_data_logging(*#     :track_day_id
+moto_data_logging(*# )
+moto_data_logging-*# RETURNING session_id
+moto_data_logging-*# \gset
+INSERT 0 1
+moto_data_logging=*#
+moto_data_logging=*# -- =====================================================
+moto_data_logging=*# -- 3. SAFETY CHECK: MAKE SURE LAP IDS ARE AVAILABLE
+moto_data_logging=*# -- =====================================================
+moto_data_logging=*#
+moto_data_logging=*# DO $$
+moto_data_logging$*# BEGIN
+moto_data_logging$*#     IF EXISTS (
+moto_data_logging$*#         SELECT 1
+moto_data_logging$*#         FROM laps
+moto_data_logging$*#         WHERE lap_id BETWEEN 69 AND 80
+moto_data_logging$*#     ) THEN
+moto_data_logging$*#         RAISE EXCEPTION
+moto_data_logging$*#             'Lap IDs ... are already in use. Aborting.';
+moto_data_logging$*#     END IF;
+moto_data_logging$*# END $$;
+DO
+moto_data_logging=*#
+moto_data_logging=*# -- =====================================================
+moto_data_logging=*# -- 4. INSERT THE 12 LAPS
+moto_data_logging=*# -- =====================================================
+moto_data_logging=*#
+moto_data_logging=*# INSERT INTO laps (
+moto_data_logging(*#     lap_id,
+moto_data_logging(*#     lap_start_time,
+moto_data_logging(*#     lap_end_time,
+moto_data_logging(*#     session_id_fk
+moto_data_logging(*# )
+moto_data_logging-*# VALUES
+moto_data_logging-*# (69, '08:34:32', '08:36:10', :session_id),
+moto_data_logging-*# (70, '08:36:10', '08:37:46', :session_id),
+moto_data_logging-*# (71, '08:37:46', '08:39:23', :session_id),
+moto_data_logging-*# (72, '08:39:23', '08:41:00', :session_id),
+moto_data_logging-*# (73, '08:41:00', '08:42:37', :session_id),
+moto_data_logging-*# (74, '08:42:37', '08:44:14', :session_id),
+moto_data_logging-*# (75, '08:44:14', '08:45:50', :session_id),
+moto_data_logging-*# (76, '08:45:50', '08:47:26', :session_id),
+moto_data_logging-*# (77, '08:47:26', '08:49:04', :session_id),
+moto_data_logging-*# (78, '08:49:04', '08:50:40', :session_id),
+moto_data_logging-*# (79, '08:50:40', '08:52:16', :session_id),
+moto_data_logging-*# (80, '08:52:16', '08:53:53', :session_id);
+INSERT 0 12
+moto_data_logging=*#
+moto_data_logging=*# -- =====================================================
+moto_data_logging=*# -- 5. INSERT GPS POINTS
+moto_data_logging=*# -- =====================================================
+moto_data_logging=*#
+moto_data_logging=*# INSERT INTO gps_points (
+moto_data_logging(*#     latitude,
+moto_data_logging(*#     longitude,
+moto_data_logging(*#     recorded_at,
+moto_data_logging(*#     fk_lap_id,
+moto_data_logging(*#     point_sequence
+moto_data_logging(*# )
+moto_data_logging-*# SELECT
+moto_data_logging-*#     data.latitude,
+moto_data_logging-*#     data.longitude,
+moto_data_logging-*#     data.recorded_at::TIME,
+moto_data_logging-*#     data.lap_id,
+moto_data_logging-*#     data.point_sequence
+moto_data_logging-*# FROM (
+moto_data_logging(*#     VALUES
+moto_data_logging(*#     (39.362324333505384, -75.07700444544803, '08:34:32', 69, 1),
+moto_data_logging(*# (39.36251957968474, -75.0772313213552, '08:34:33', 69, 2),
+moto_data_logging(*# (39.36278188382204, -75.07733917652808, '08:34:34', 69, 3),
+
+... 
+moto_data_logging(*# (39.362096206452065, -75.07652160038732, '08:53:52', 80, 97),
+moto_data_logging(*# (39.36230521569165, -75.07694645739419, '08:53:53', 80, 98)
+moto_data_logging(*# ) AS data (
+moto_data_logging(*#     latitude,
+moto_data_logging(*#     longitude,
+moto_data_logging(*#     recorded_at,
+moto_data_logging(*#     lap_id,
+moto_data_logging(*#     point_sequence
+moto_data_logging(*# );
+INSERT 0 1162
+moto_data_logging=*#
+moto_data_logging=*# -- =====================================================
+moto_data_logging=*# -- 6. SYNCHRONIZE THE LAP ID SEQUENCE
+moto_data_logging=*# -- =====================================================
+moto_data_logging=*#
+moto_data_logging=*# SELECT setval(
+moto_data_logging(*#     pg_get_serial_sequence('public.laps', 'lap_id'),
+moto_data_logging(*#     (SELECT MAX(lap_id) FROM laps),
+moto_data_logging(*#     true
+moto_data_logging(*# );
+ setval
+--------
+     80
+(1 row)
+
+moto_data_logging=*#
+moto_data_logging=*# -- =====================================================
+moto_data_logging=*# -- 7. VERIFY THE NEW RECORDS
+moto_data_logging=*# -- =====================================================
+moto_data_logging=*#
+moto_data_logging=*# SELECT
+moto_data_logging-*#     td.track_day_id,
+moto_data_logging-*#     td.track_date,
+moto_data_logging-*#     td.track,
+moto_data_logging-*#     td.motorcycle,
+moto_data_logging-*#     s.session_id,
+moto_data_logging-*#     COUNT(DISTINCT l.lap_id) AS total_laps,
+moto_data_logging-*#     COUNT(g.id) AS total_gps_points
+moto_data_logging-*# FROM track_days td
+moto_data_logging-*# JOIN sessions s
+moto_data_logging-*#     ON s.track_day_id_fk = td.track_day_id
+moto_data_logging-*# JOIN laps l
+moto_data_logging-*#     ON l.session_id_fk = s.session_id
+moto_data_logging-*# LEFT JOIN gps_points g
+moto_data_logging-*#     ON g.fk_lap_id = l.lap_id
+moto_data_logging-*# WHERE td.track_day_id = :track_day_id
+moto_data_logging-*# GROUP BY
+moto_data_logging-*#     td.track_day_id,
+moto_data_logging-*#     td.track_date,
+moto_data_logging-*#     td.track,
+moto_data_logging-*#     td.motorcycle,
+moto_data_logging-*#     s.session_id;
+ track_day_id | track_date | track |   motorcycle   | session_id | total_laps | total_gps_points
+--------------+------------+-------+----------------+------------+------------+------------------
+           16 | 2026-07-11 | NJMP  | Honda CBR600RR |         16 |         12 |             1162
+(1 row)
+
+moto_data_logging=*#
+moto_data_logging=*# -- =====================================================
+moto_data_logging=*# -- 8. COMMIT
+moto_data_logging=*# -- =====================================================
+moto_data_logging=*#
+moto_data_logging=*# COMMIT;
+COMMIT

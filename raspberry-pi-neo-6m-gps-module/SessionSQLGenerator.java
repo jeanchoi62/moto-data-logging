@@ -63,16 +63,18 @@ public class SessionSqlGenerator {
         StringBuilder sql = new StringBuilder();
 
         // ---- laps ----
-        for (Lap lap : laps) {
+        for (int i = 0; i < laps.size(); i++) {
+            Lap lap = laps.get(i);
             sql.append(String.format(
-                    "INSERT INTO laps (lap_start_time, lap_end_time, session_id_fk) VALUES ('%s', '%s', %d);%n",
-                    lap.start, lap.end, session_num));
+                    "INSERT INTO laps (lap_id, lap_start_time, lap_end_time, session_id_fk) VALUES (%d, '%s', '%s', %d);%n",
+                    starting_lap_num + i, lap.start, lap.end, session_num));
         }
         sql.append(System.lineSeparator());
 
         // ---- gps_points ----
         List<String> rows = new ArrayList<>();
         int skipped = 0;
+        int[] lapPointCounts = new int[laps.size()];   // per-lap counter, so each lap restarts at 1
         for (GpsPoint p : points) {
             int lapIndex = -1;
             for (int i = 0; i < laps.size(); i++) {
@@ -88,30 +90,37 @@ public class SessionSqlGenerator {
                 skipped++;
                 continue;
             }
-            rows.add(String.format("    (%s, %s, '%s', %d)",
+            lapPointCounts[lapIndex]++;
+            int pointSequence = lapPointCounts[lapIndex];   // 1, 2, 3... within this lap
+            rows.add(String.format("(%s, %s, '%s', %d)",
                     p.lat, p.lon, p.time, starting_lap_num + lapIndex));
         }
 
         sql.append("INSERT INTO gps_points (\n")
-           .append("    latitude,\n")
-           .append("    longitude,\n")
-           .append("    recorded_at,\n")
-           .append("    fk_lap_id,\n")
-           .append("    point_sequence\n")
-           .append(")\n")
-           .append("SELECT\n")
-           .append("    data.latitude,\n")
-           .append("    data.longitude,\n")
-           .append("    data.recorded_at::TIME,\n")
-           .append("    data.lap_id,\n")
-           .append("    ROW_NUMBER() OVER ()\n")
-           .append("FROM (\n")
-           .append("VALUES\n")
-           .append(String.join(",\n", rows)).append("\n")
-           .append(") AS data(latitude, longitude, recorded_at, lap_id);\n");
+                .append("    latitude,\n")
+                .append("    longitude,\n")
+                .append("    recorded_at,\n")
+                .append("    fk_lap_id\n")
+                .append(")\n")
+                .append("SELECT\n")
+                .append("    data.latitude,\n")
+                .append("    data.longitude,\n")
+                .append("    data.recorded_at::TIME,\n")
+                .append("    data.lap_id\n")
+                .append("FROM (\n")
+                .append("VALUES");
 
         System.out.println();
-        System.out.print(sql);
+        System.out.println(sql);
+
+        // One System.out.println() per row, e.g.
+        // (39.36452938119482, -75.07432160008116, '09:17:02', 8, 1),
+        for (int i = 0; i < rows.size(); i++) {
+            boolean lastRow = (i == rows.size() - 1);
+            System.out.println(rows.get(i) + (lastRow ? "" : ","));
+        }
+
+        System.out.println(") AS data(latitude, longitude, recorded_at, lap_id);");
     }
 
     static int toSeconds(String hms) {

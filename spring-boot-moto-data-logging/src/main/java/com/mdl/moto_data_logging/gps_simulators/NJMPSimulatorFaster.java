@@ -16,11 +16,26 @@ import org.json.JSONObject;
 
 public class NJMPSimulatorFaster {
 
-    static final int SESSION_SECONDS = 930;
+    static final int SESSION_SECONDS = 980;
 
-    static final double MIN_SPEED_MPH = 65.0;
-    static final double MAX_SPEED_MPH = 102.0;
+    static final double MIN_SPEED_MPH = 55.0;   // slowest speed, used in tight corners
+    static final double MAX_SPEED_MPH = 115.0;  // straight-line top speed
     static final double MPH_TO_MPS = 0.44704;
+
+    // Corner tuning
+    static final double MIN_RADIUS = 40.0;      // radius at or below this = slowest speed
+    static final double MAX_RADIUS = 300.0;     // radius at or above this = top speed
+    static final double CORNER_CURVE = 2.2;     // >1 = slower through medium corners
+    static final double LOOK_AHEAD = 30.0;      // meters, span used to measure corner radius
+
+    // Braking tuning (slowing down BEFORE the corner)
+    static final double BRAKE_DECEL_MPS2 = 5.0;     // lower = starts braking earlier / more gradually
+    static final double BRAKE_SCAN_DISTANCE = 300.0; // meters ahead to look for upcoming corners
+    static final double BRAKE_SCAN_STEP = 10.0;      // meters between sample points
+
+    // Smoothing tuning
+    static final double BRAKE_SMOOTHING = 0.35;     // how quickly speed drops toward a lower target
+    static final double ACCEL_SMOOTHING = 0.12;     // how quickly speed rises toward a higher target
 
     static final String URL =
             "https://api.openstreetmap.org/api/0.6/way/97404285/full.json";
@@ -85,21 +100,23 @@ public class NJMPSimulatorFaster {
         return new double[]{lat, lon};
     }
 
-    static double getSpeedForPosition(
+    /**
+     * Maximum speed the corner at exactly this point allows,
+     * based only on the local corner radius.
+     */
+    static double getCornerSpeed(
             List<double[]> track,
             List<Double> distances,
             double currentDistance) {
 
-        double lookAhead = 20.0;
-
         double[] before = getPosition(
-                track, distances, currentDistance - lookAhead);
+                track, distances, currentDistance - LOOK_AHEAD);
 
         double[] center = getPosition(
                 track, distances, currentDistance);
 
         double[] after = getPosition(
-                track, distances, currentDistance + lookAhead);
+                track, distances, currentDistance + LOOK_AHEAD);
 
         double latRadians = Math.toRadians(center[0]);
 
@@ -120,27 +137,72 @@ public class NJMPSimulatorFaster {
 
         double radius = angle < 0.001
                 ? 10000
-                : (lookAhead * 2) / angle;
+                : (LOOK_AHEAD * 2) / angle;
 
-        double minRadius = 35.0;
-        double maxRadius = 180.0;
-
-        if (radius <= minRadius) return MIN_SPEED_MPH;
-        if (radius >= maxRadius) return MAX_SPEED_MPH;
+        if (radius <= MIN_RADIUS) return MIN_SPEED_MPH;
+        if (radius >= MAX_RADIUS) return MAX_SPEED_MPH;
 
         double progress =
-                (radius - minRadius) / (maxRadius - minRadius);
+                (radius - MIN_RADIUS) / (MAX_RADIUS - MIN_RADIUS);
+
+        // Curved profile: stays slow longer as radius grows
+        double curved = Math.pow(progress, CORNER_CURVE);
 
         return MIN_SPEED_MPH
-                + progress * (MAX_SPEED_MPH - MIN_SPEED_MPH);
+                + curved * (MAX_SPEED_MPH - MIN_SPEED_MPH);
+    }
+
+    /**
+     * Target speed for the current position. Looks down the track and
+     * applies a braking curve (v^2 = vCorner^2 + 2*a*d) so the target
+     * drops steadily on the approach to every upcoming corner.
+     */
+    static double getSpeedForPosition(
+            List<double[]> track,
+            List<Double> distances,
+            double currentDistance) {
+
+        double target = getCornerSpeed(
+                track, distances, currentDistance);
+
+        for (double ahead = BRAKE_SCAN_STEP;
+             ahead <= BRAKE_SCAN_DISTANCE;
+             ahead += BRAKE_SCAN_STEP) {
+
+            double cornerSpeedMph = getCornerSpeed(
+                    track, distances, currentDistance + ahead);
+
+            double cornerSpeedMps = cornerSpeedMph * MPH_TO_MPS;
+
+            // Fastest we can be right now and still brake down
+            // to the corner speed by the time we reach it.
+            double allowedMps = Math.sqrt(
+                    cornerSpeedMps * cornerSpeedMps
+                            + 2 * BRAKE_DECEL_MPS2 * ahead);
+
+            double allowedMph = allowedMps / MPH_TO_MPS;
+
+            target = Math.min(target, allowedMph);
+        }
+
+        return Math.max(MIN_SPEED_MPH,
+                Math.min(MAX_SPEED_MPH, target));
     }
 
     static double smoothSpeed(
             double currentSpeed,
             double targetSpeed) {
 
-        double variation = random.nextGaussian() * 0.15;
-        double smoothingFactor = 0.10 + variation;
+        // Brake hard, accelerate more gently
+        double base = targetSpeed < currentSpeed
+                ? BRAKE_SMOOTHING
+                : ACCEL_SMOOTHING;
+
+        double variation = random.nextGaussian() * 0.04;
+        double smoothingFactor = base + variation;
+
+        // Clamp so it never overshoots or reverses
+        smoothingFactor = Math.max(0.03, Math.min(0.6, smoothingFactor));
 
         double newSpeed = currentSpeed
                 + (targetSpeed - currentSpeed) * smoothingFactor;
@@ -251,7 +313,7 @@ public class NJMPSimulatorFaster {
 
         List<Double> lapTimes = new ArrayList<>();
 
-        LocalTime startTime = LocalTime.of(9, 5, 22);
+        LocalTime startTime = LocalTime.of(2, 46, 23);
 
         DateTimeFormatter formatter =
                 DateTimeFormatter.ofPattern("HH:mm:ss");
